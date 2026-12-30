@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02030a">
+<title>ReLU Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="safe"></div>
+
+<div id="top" hidden>
+  <h2 id="title"></h2>
+  <div class="row"><button id="home" class="round" aria-label="Back to the menu">☰</button><button id="mute1" class="round mute">🔊</button><button id="look" class="round" aria-label="See the whole floor and spin it">🗺️</button></div>
+  <p id="hint" aria-live="polite"></p>
+</div>
+<button id="kind" aria-label="Switch this neuron between ReLU and sigmoid" hidden></button>
+<button id="undo" aria-label="Undo the last line" hidden>↶</button>
+<button id="act" hidden>DROP</button>
+
+<section id="card" hidden>
+  <div class="score"><div class="big"><b id="num">0%</b><span>of the best fit</span></div>
+    <div class="side"><em id="rec"></em><p>Your loss <b id="loss"></b></p><p>Best found <b id="bestLoss"></b></p></div></div>
+  <div id="reveal"><small>The function was</small><b id="fn"></b><span id="fnName"></span></div>
+  <div id="weights"><h3><span id="wTitle"></span><small id="wNote">fitted for you</small></h3><div id="wList"></div></div>
+  <div id="tabs"><button id="t0">Layer 1</button><button id="t1">Layer 2</button><button id="t2">Layer 3</button><button id="t3">Output</button><button id="t4">Surface</button></div>
+  <div class="acts"><button id="again">Try again</button><button id="swap">See the best</button><button id="next" class="gold">Next level</button></div>
+</section>
+
+<main id="menu">
+  <div class="panel">
+    <button id="mute2" class="round mute corner">🔊</button>
+    <h1><span>ReLU</span> Runner</h1>
+    <div class="cols">
+      <div>
+        <p class="sub">See how a neural net works by building one yourself. The red dots are samples of a hidden function. Your net has to fit them.</p>
+        <ol class="steps">
+          <li><b>Drop lines.</b> Each one is a neuron: a hyperplane that switches on for the dots in front of it.</li>
+          <li><b>Fold the floor.</b> After each layer, its neurons become the new axes. Watch the dots change basis.</li>
+          <li><b>See the fit.</b> The floor unfolds into the surface your net makes, scored against the best net found.</li>
+        </ol>
+      </div>
+      <div>
+        <div id="final" hidden><span>Final score<small>average of the three levels</small><small id="finalEach"></small></span><b id="finalNum"></b></div>
+        <dl class="controls touch">
+          <dt>Left stick</dt><dd>Move the fox</dd>
+          <dt>Right stick</dt><dd>Turn the fox. Circle it to spin</dd>
+          <dt>Big button</dt><dd>Drop a line across the fox’s path</dd>
+          <dt>ReLU button</dt><dd>Switch between ReLU and sigmoid</dd>
+        </dl>
+        <dl class="controls keyboard">
+          <dt>↑ ↓ or W S</dt><dd>Move the fox</dd>
+          <dt>← → or A D</dt><dd>Turn the fox</dd>
+          <dt>Space</dt><dd>Drop a line across the fox’s path</dd>
+          <dt>X</dt><dd>Switch between ReLU and sigmoid</dd>
+        </dl>
+        <button class="go" id="play">Play</button>
+        <button id="over" hidden>Start over</button>
+        <p class="best">Best on mobile in landscape mode</p>
+      </div>
+    </div>
+    <details><summary>More about the rules</summary><ul>
+      <li><b>One line, one neuron.</b> It’s on for dots on the side the fox is facing, and more so farther from the line. Behind the line it outputs zero.</li>
+      <li><b>ReLU or sigmoid.</b> The button above the left stick switches the next neuron. A sigmoid glides from 0 to 1 across its line instead of rising forever. To switch one you’ve already dropped in this layer, tap it in the little net.</li>
+      <li><b>Two lines, one layer.</b> Level 1 has one layer, level 2 has two and level 3 has three.</li>
+      <li><b>Between layers, the floor folds:</b> the two neurons’ outputs become the new axes. A dot behind a line scores 0 for that neuron, so it lands on the other neuron’s axis. Dots slide, but keep their heights. The next two lines go on the folded floor.</li>
+      <li><b>Studying the dots.</b> Each level starts with a view you can spin by dragging, and so does each folded floor. Tap a dot to turn it white and follow it through the folds. Tap GO to start running. The map button 🗺️ brings that view back whenever you like.</li>
+      <li><b>The output</b> is a flat sheet over the last folded floor. Unfold the floor and that sheet becomes the bent surface you see at the end.</li>
+      <li><b>Your score</b> compares your net with the best one found for that level. The game works out the final weights for you.</li>
+      <li><b>Not every puzzle has a perfect fit.</b> Some functions are too curvy for so few neurons, so even the best net misses some dots. Get the big shape right. Matching the best net found still scores 100%.</li>
+      <li><b>On a keyboard:</b> ← → or A D turn, ↑ ↓ or W S run, Space for the button, X to switch ReLU or sigmoid, Z to undo, V to see the whole floor, M for sound.</li>
+    </ul></details>
+    <a class="back" href="../" hidden>← All games</a>
+  </div>
+</main>
+<div id="nogl" hidden><p>This browser can’t draw the floor (it needs WebGL 2). Try Safari, Chrome or Firefox, up to date.</p><a class="back" href="../" hidden>← All games</a></div>
+<script>if (location.pathname.includes('/games/')) document.querySelectorAll('a.back').forEach(a => { a.hidden = false; });</script>
+<script src="net.js"></script><script src="gfx.js"></script><script src="audio.js"></script><script src="game.js"></script>
+</body>
+</html>
